@@ -25,13 +25,13 @@ Existing files may be overwritten if they differ from the source.
 ## Installation
 
 ```sh
-ya pkg add FelipeKerr/rsync-paste
+ya pkg add 17257520/rsync-paste
 ```
 
 Alternatively, clone the repository manually:
 
 ```sh
-git clone https://github.com/FelipeKerr/rsync-paste.yazi.git \
+git clone https://github.com/17257520/rsync-paste.yazi.git \
   ~/.config/yazi/plugins/rsync-paste.yazi
 ```
 
