@@ -71,8 +71,8 @@ local begin_progress = ya.sync(function()
 	return true
 end)
 
-local set_progress = ya.sync(function(_, percentage)
-	Header._rsync_paste_text = string.format(" Rsync: %d%% ", percentage)
+local set_progress = ya.sync(function(_, percentage, speed)
+	Header._rsync_paste_text = string.format(" Rsync: %d%%%s ", percentage, speed and ("  " .. speed) or "")
 
 	ui.render()
 end)
@@ -133,7 +133,7 @@ return {
 		end
 
 		local buffer = ""
-		local last_percentage = -1
+		local last_progress = ""
 
 		local function process_output(data)
 			buffer = buffer .. bytes_to_string(data)
@@ -149,13 +149,15 @@ return {
 				buffer = buffer:sub(pos + 1)
 
 				local percentage = line:match("(%d+)%%")
+				local speed = line:match("%%[%s]+([%d%.]+[kMGT]?B/s)")
 
 				if percentage then
 					local number = tonumber(percentage)
+					local progress = number and (tostring(number) .. (speed or ""))
 
-					if number and number ~= last_percentage then
-						last_percentage = number
-						set_progress(number)
+					if progress and progress ~= last_progress then
+						last_progress = progress
+						set_progress(number, speed)
 					end
 				end
 			end
